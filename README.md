@@ -506,6 +506,28 @@ python selenium/test_login.py
 The browser opens during the tests, and results appear in the terminal.
 The wrapper automatically includes new `test_*.py` files in `selenium/`.
 
+### Demonstrate the Fleet vehicle-name defect
+
+With Docker running, Git and Chrome installed, and Selenium installed in your
+active Python environment, run this from the repository root:
+
+```bash
+python demo/run_fleet_vehicle_name_demo.py
+```
+
+The demo works from a repository checkout or an extracted submission ZIP. It
+installs Fleet with demo data in a disposable Compose project and runs
+`selenium/test_vehicle_name_bug.py` in headless Chrome. The first run must pass
+with `Nissan/Micra/<plate>`. The demo then applies
+`demo/fleet-vehicle-name.patch` to a temporary copy of the addons and reruns the
+same browser test. The second run must fail with `<plate>/Micra` before the demo
+reports success. The temporary project, database volumes, and copied files are
+removed when the run finishes.
+
+For the normal Selenium suite against your development database, Fleet needs a
+`Nissan/Micra` model. Fleet demo data supplies it, or you can add the model in
+the Fleet application.
+
 ## 9. Normal Development Workflow
 
 Start the environment:
