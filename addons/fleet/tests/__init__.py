@@ -4,4 +4,5 @@
 from . import test_access_rights
 from . import test_overdue
 from . import test_odometer
+from . import test_fleet_vehicle_creation
 from . import test_log_contract
