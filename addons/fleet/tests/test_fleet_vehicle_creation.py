@@ -44,17 +44,16 @@ class TestFleetVehicleCreation(TransactionCase):
 
         # Suppress only the expected SQL error log for this invalid operation.
         with mute_logger("odoo.sql_db"):
-            with self.assertRaises(ValidationError) as caught:
+            with self.assertRaises(NotNullViolation) as caught:
                 # The savepoint rolls back the failed database operation
                 # before assertRaises catches the expected exception.
                 with self.env.cr.savepoint():
                     Vehicle.create({
-                        "model_id": self.vehicle_model.id,
                         "license_plate": "QA-NEG-542",
                         "odometer_unit": "kilometers",
                     })
 
         # Check that rejection was specifically for the missing vehicle model.
-        self.assertEqual(caught.exception.diag.table_name, "fleet_vehicle_model"
-        self.assertEqual(caught.exception.diag.column_name, "license_plate")
+        self.assertEqual(caught.exception.diag.table_name, "fleet_vehicle")
+        self.assertEqual(caught.exception.diag.column_name, "model_id")
         self.assertEqual(Vehicle.search_count(domain), count_before)
