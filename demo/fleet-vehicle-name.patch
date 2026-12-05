@@ -9,6 +9,6 @@ index c42f601..5b82305 100644
 -            record.name = (record.model_id.brand_id.name or '') + '/' + (record.model_id.name or '') + '/' + (record.license_plate or _('No Plate'))
 +            # modify record.name for the negative test case
 +            record.name = (record.license_plate or _('No Plate')) + '/' + (record.model_id.name or '')
-
+ 
      def _get_odometer(self):
          FleetVehicalOdometer = self.env['fleet.vehicle.odometer']

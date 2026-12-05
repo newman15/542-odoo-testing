@@ -506,6 +506,10 @@ python selenium/test_login.py
 The browser opens during the tests, and results appear in the terminal.
 The wrapper automatically includes new `test_*.py` files in `selenium/`.
 
+The Hospital appointment defect test is intentionally skipped during normal Selenium execution and must be run through its separate demonstration script.
+
+The last verified normal Selenium run reported **5 passing tests, 0 failing tests, and 1 skipped test**.
+
 ### Demonstrate the Fleet vehicle-name defect
 
 With Docker running, Git and Chrome installed, and Selenium installed in your
@@ -527,6 +531,44 @@ removed when the run finishes.
 For the normal Selenium suite against your development database, Fleet needs a
 `Nissan/Micra` model. Fleet demo data supplies it, or you can add the model in
 the Fleet application.
+
+### Demonstrate the Hospital appointment creation defect
+
+With Docker running, Chrome installed, and Selenium installed in your active Python environment, run this from the repository root:
+
+```bash
+python demo/run_hospital_appointment_demo.py
+```
+
+The demo installs `om_hospital` in a disposable Compose project and creates a valid patient and doctor while ensuring that doctor ID `2` does not exist.
+
+The demo runs `selenium/test_hospital_appointment_bug.py` in headless Chrome. The test logs into Odoo, opens the Create Appointment wizard, selects the valid test patient, and attempts to create an appointment.
+
+The wizard hardcodes `doctor_id=2`, causing appointment creation to fail even though a valid doctor exists in the database.
+
+The test detects the specific foreign-key constraint:
+
+```text
+hospital_appointment_doctor_id_fkey
+```
+
+The expected Selenium failure is:
+
+```text
+AssertionError: Hospital appointment creation failed despite valid test data.
+```
+
+After detecting the expected failure, the demo reports:
+
+```text
+Demo verified: the Selenium test caught the Hospital appointment defect.
+```
+
+The temporary Compose project, database volumes, and copied files are removed when the run finishes. The development database and original application source code are not modified.
+
+Unlike the Fleet demonstration, this test reproduces an existing application defect without applying a patch.
+
+The Hospital defect test is intentionally skipped when running the normal Selenium suite because it requires controlled data provided by the disposable environment.
 
 ## 9. Normal Development Workflow
 
@@ -642,7 +684,10 @@ If a doctor with database ID `2` does not exist, this workflow causes a database
 
 This behavior is part of the original training module and has intentionally not been corrected.
 
-It may be useful as a negative unit or Selenium test case.
+This defect is covered by both a Python unit test
+(`TestHospitalAppointmentMissingDoctor`) and a Selenium test
+(`TestHospitalAppointmentBug`). See the Running Team Tests and
+Running Selenium Tests sections for instructions on reproducing the defect.
 
 ## Useful Docker Commands
 
