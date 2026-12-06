@@ -13,7 +13,9 @@ class FleetVehicleLogContract(models.Model):
     _order = 'state desc,expiration_date'
 
     def compute_next_year_date(self, strdate):
-        oneyear = relativedelta(years=1)
+        # Edited by safiyyah to show the result of a failing implementation of the method, which is expected to return a date one year after the input date.
+        #oneyear = relativedelta(years=1)
+        oneyear = relativedelta(days=365)
         start_date = fields.Date.from_string(strdate)
         return fields.Date.to_string(start_date + oneyear)
 
